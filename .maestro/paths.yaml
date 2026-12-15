@@ -1,0 +1,64 @@
+# Opens one item from each part of Home and checks both practice modes, in the current script.
+appId: com.jdillworth.chinesetracer
+---
+- tapOn:
+    id: tile-hsk
+- tapOn:
+    id: hsk-level-1
+- tapOn:
+    id: hsk-char-0
+- assertVisible:
+    id: mode-tracing
+- tapOn:
+    id: item-next
+- tapOn:
+    id: mode-writing
+- assertVisible:
+    id: writing-canvas
+- back
+- back
+- back
+- tapOn:
+    id: tile-signs
+- tapOn:
+    id: sign-exit
+- assertVisible:
+    id: mode-tracing
+- back
+- back
+- tapOn:
+    id: tile-notes
+- tapOn:
+    id: notes-tab-couple
+- tapOn:
+    id: note-i-love-you
+- assertVisible:
+    id: mode-tracing
+- back
+- tapOn:
+    id: notes-tab-kids
+- tapOn:
+    id: note-you-can-do-it
+- assertVisible:
+    id: mode-tracing
+- back
+- back
+- tapOn:
+    id: tile-custom
+- tapOn:
+    id: custom-input
+- inputText: 你好
+- tapOn:
+    id: custom-practise
+- assertVisible:
+    id: mode-tracing
+- tapOn:
+    id: paper-mode
+- assertVisible:
+    id: paper-lock
+- longPressOn:
+    id: paper-unlock
+- assertVisible:
+    id: mode-tracing
+- back
+- back
