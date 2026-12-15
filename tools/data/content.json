@@ -1,0 +1,50 @@
+{
+	"signs": [
+		{"id": "exit", "hanzi": "出口", "pinyin": "chūkǒu", "english": "Exit", "art": "sign-green"},
+		{"id": "entrance", "hanzi": "入口", "pinyin": "rùkǒu", "english": "Entrance", "art": "sign-green"},
+		{"id": "emergency-exit", "hanzi": "安全出口", "pinyin": "ānquán chūkǒu", "english": "Emergency exit", "art": "sign-green"},
+		{"id": "toilet", "hanzi": "厕所", "pinyin": "cèsuǒ", "english": "Toilet", "art": "sign-blue"},
+		{"id": "men", "hanzi": "男", "pinyin": "nán", "english": "Men", "art": "sign-blue"},
+		{"id": "women", "hanzi": "女", "pinyin": "nǚ", "english": "Women", "art": "sign-blue"},
+		{"id": "push", "hanzi": "推", "pinyin": "tuī", "english": "Push", "art": "sign-white"},
+		{"id": "pull", "hanzi": "拉", "pinyin": "lā", "english": "Pull", "art": "sign-white"},
+		{"id": "no-smoking", "hanzi": "禁止吸烟", "pinyin": "jìnzhǐ xīyān", "english": "No smoking", "art": "sign-red"},
+		{"id": "wet-floor", "hanzi": "小心地滑", "pinyin": "xiǎoxīn dì huá", "english": "Caution: wet floor", "art": "sign-yellow"},
+		{"id": "no-photos", "hanzi": "请勿拍照", "pinyin": "qǐng wù pāizhào", "english": "No photos", "art": "sign-red"},
+		{"id": "danger", "hanzi": "危险", "pinyin": "wēixiǎn", "english": "Danger", "art": "sign-yellow"},
+		{"id": "open", "hanzi": "营业中", "pinyin": "yíngyè zhōng", "english": "Open", "art": "sign-white"},
+		{"id": "stop", "hanzi": "停", "pinyin": "tíng", "english": "Stop", "art": "sign-red"},
+		{"id": "subway", "hanzi": "地铁", "pinyin": "dìtiě", "english": "Subway", "art": "sign-blue"},
+		{"id": "ticket-office", "hanzi": "售票处", "pinyin": "shòupiàochù", "english": "Ticket office", "art": "sign-blue"},
+		{"id": "queue", "hanzi": "请排队", "pinyin": "qǐng páiduì", "english": "Please queue", "art": "sign-white"},
+		{"id": "staff-only", "hanzi": "闲人免进", "pinyin": "xiánrén miǎn jìn", "english": "Staff only", "art": "sign-red"},
+		{"id": "mind-step", "hanzi": "小心台阶", "pinyin": "xiǎoxīn táijiē", "english": "Mind the step", "art": "sign-yellow"},
+		{"id": "free", "hanzi": "免费", "pinyin": "miǎnfèi", "english": "Free", "art": "sign-green"}
+	],
+	"notes": {
+		"couple": [
+			{"id": "i-love-you", "hanzi": "我爱你", "pinyin": "wǒ ài nǐ", "english": "I love you"},
+			{"id": "missing-you", "hanzi": "想你了", "pinyin": "xiǎng nǐ le", "english": "Missing you"},
+			{"id": "good-night", "hanzi": "晚安", "pinyin": "wǎn'ān", "english": "Good night"},
+			{"id": "careful-on-the-way", "hanzi": "路上小心", "pinyin": "lùshang xiǎoxīn", "english": "Be careful on the way"},
+			{"id": "come-home-early", "hanzi": "早点回家", "pinyin": "zǎo diǎn huí jiā", "english": "Come home early"},
+			{"id": "so-good-to-me", "hanzi": "你真好", "pinyin": "nǐ zhēn hǎo", "english": "You're so good to me"}
+		],
+		"family": [
+			{"id": "thanks-hard-work", "hanzi": "辛苦了", "pinyin": "xīnkǔ le", "english": "Thanks for all your hard work"},
+			{"id": "food-in-fridge", "hanzi": "饭在冰箱里", "pinyin": "fàn zài bīngxiāng lǐ", "english": "Food's in the fridge"},
+			{"id": "proud-of-you", "hanzi": "我为你骄傲", "pinyin": "wǒ wèi nǐ jiāo'ào", "english": "I'm proud of you"},
+			{"id": "thanks-mom", "hanzi": "谢谢妈妈", "pinyin": "xièxie māma", "english": "Thanks, Mom"},
+			{"id": "thanks-dad", "hanzi": "谢谢爸爸", "pinyin": "xièxie bàba", "english": "Thanks, Dad"},
+			{"id": "one-family", "hanzi": "一家人", "pinyin": "yì jiā rén", "english": "One family"}
+		],
+		"kids": [
+			{"id": "you-can-do-it", "hanzi": "加油", "pinyin": "jiāyóu", "english": "You can do it"},
+			{"id": "you-are-the-best", "hanzi": "你是最棒的", "pinyin": "nǐ shì zuì bàng de", "english": "You're the best"},
+			{"id": "brush-teeth", "hanzi": "记得刷牙", "pinyin": "jìde shuāyá", "english": "Remember to brush your teeth"},
+			{"id": "study-hard", "hanzi": "好好学习", "pinyin": "hǎohǎo xuéxí", "english": "Study hard"},
+			{"id": "happy-day", "hanzi": "今天开心吗", "pinyin": "jīntiān kāixīn ma", "english": "Did you have a happy day?"},
+			{"id": "love-you", "hanzi": "爱你哦", "pinyin": "ài nǐ o", "english": "Love you!"}
+		]
+	}
+}
