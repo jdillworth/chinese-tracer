@@ -2,7 +2,7 @@
 
 A tablet-first app for practising Chinese handwriting: trace characters through paper in Paper mode, or write them stroke by stroke with scoring. See [PLAN.md](PLAN.md) for the design.
 
-Built with Expo (SDK 58), React Native, Skia and expo-sqlite. It uses native modules, so it runs as a development build, not in Expo Go.
+Built with Expo (SDK 58), React Native, Skia and expo-sqlite. Every native module it uses is included in Expo Go, so you can try it there without building anything. A development build is needed to see the real app name, icon and full-screen iPad settings, and for release.
 
 ## What you need
 
@@ -10,6 +10,7 @@ Built with Expo (SDK 58), React Native, Skia and expo-sqlite. It uses native mod
 - Python 3 (built with 3.13), for the data pipeline
 - iOS: a Mac with Xcode and an iPad or iPhone simulator
 - Android: Android Studio with the Android SDK and an emulator
+- Or, to skip Xcode and Android Studio: the Expo Go app for SDK 58 on an iPad, iPhone or Android device
 
 ## Set up
 
@@ -28,6 +29,27 @@ npm run data
 Run `npm run data` again whenever `tools/data/` or the data packages change. The app needs `assets/data/hanzi.sqlite` and `assets/data/hanzi.version.json` to bundle.
 
 ## Run the app
+
+### In Expo Go
+
+Do the setup above first, including `npm run data`. Then:
+
+```bash
+npx expo start --go
+```
+
+Open Expo Go on your device and scan the QR code that appears (on iOS, scan it with the Camera app). The device and your computer need to be on the same Wi-Fi network. Press `i` or `a` in the terminal to open it on a simulator or emulator that has Expo Go installed.
+
+The `--go` flag matters. The project includes `expo-dev-client`, so plain `npm start` serves to a development build instead of Expo Go.
+
+Things that differ in Expo Go:
+
+- Expo Go shows its own name, icon and splash screen, not the app's.
+- The iPad settings from `app.json` (`requireFullScreen`) don't apply, so the app can open in Split View.
+- On first launch the app copies the 50 MB character database from your computer over Wi-Fi, so the first screen takes a little longer to appear.
+- Expo Go runs one SDK version at a time. If the store version has moved past SDK 58, use a development build instead.
+
+### As a development build
 
 ```bash
 npm run ios        # builds the native iOS app, installs it on a simulator and starts Metro
