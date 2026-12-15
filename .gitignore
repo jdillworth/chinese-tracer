@@ -49,3 +49,6 @@ assets/data/hanzi.version.json
 # Python
 __pycache__/
 .pytest_cache/
+
+# Python virtual environment for the data pipeline
+.venv/
