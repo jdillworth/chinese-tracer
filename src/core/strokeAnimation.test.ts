@@ -1,7 +1,13 @@
 import {sequenceTimings, strokeProgress} from './strokeAnimation';
 
-const horizontal = [[0, 500], [900, 500]] as const;
-const vertical = [[500, 0], [500, 900]] as const;
+const horizontal = [
+	[0, 500],
+	[900, 500],
+] as const;
+const vertical = [
+	[500, 0],
+	[500, 900],
+] as const;
 
 test('strokes draw one after another within a character', () => {
 	const {timings} = sequenceTimings([[horizontal, vertical]], 'together');

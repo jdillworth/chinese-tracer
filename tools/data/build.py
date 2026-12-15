@@ -7,6 +7,7 @@ Run from the repository root after `npm install` (stroke and dictionary data com
 The build fails loudly when data is missing; see BuildError messages.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -376,6 +377,9 @@ def build(output=OUTPUT):
 	db.commit()
 	db.execute('VACUUM')
 	db.close()
+	# The app copies the database under a name that includes this version, so a new build replaces the old copy.
+	version = hashlib.sha256(output.read_bytes()).hexdigest()[:12]
+	output.with_suffix('.version.json').write_text(json.dumps({'version': version}) + '\n', 'utf-8')
 	writeTradReview(content, labels, toTraditional, hskTrad)
 
 

@@ -74,3 +74,17 @@ export function toCharacterBox(point: Point, cellOrigin: Point, cellSize: number
 	const scale = 1024 / cellSize;
 	return [(point[0] - cellOrigin[0]) * scale, (point[1] - cellOrigin[1]) * scale];
 }
+
+/**
+ * Moves a median's first point back along its first segment. Medians start inside the stroke outline,
+ * so a brush drawn along them would leave the stroke's start uncovered (Hanzi Writer does the same).
+ */
+export function extendStart(points: readonly Point[], amount: number): Point[] {
+	const [first, second] = points;
+	const length = distance(first, second);
+	if (length === 0) {
+		return [...points];
+	}
+	const start: Point = [first[0] - ((second[0] - first[0]) * amount) / length, first[1] - ((second[1] - first[1]) * amount) / length];
+	return [start, ...points.slice(1)];
+}

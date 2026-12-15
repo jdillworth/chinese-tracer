@@ -11,9 +11,7 @@ export type ScoreState = {
 	streak: number;
 };
 
-export type ScoreEvent =
-	| {type: 'completed'; difficulty: Difficulty; peeked: boolean}
-	| {type: 'mistake'};
+export type ScoreEvent = {type: 'completed'; difficulty: Difficulty; peeked: boolean} | {type: 'mistake'};
 
 export const INITIAL_SCORE: ScoreState = {score: 0, streak: 0};
 

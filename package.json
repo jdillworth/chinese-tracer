@@ -48,7 +48,8 @@
 		"test": "jest",
 		"typecheck": "tsc --noEmit",
 		"lint": "expo lint",
-		"eas-build-post-install": "pip3 install -r tools/data/requirements.txt && python3 tools/data/build.py"
+		"eas-build-post-install": "pip3 install -r tools/data/requirements.txt && python3 tools/data/build.py",
+		"format": "prettier --write src"
 	},
 	"private": true,
 	"jest": {

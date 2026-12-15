@@ -111,5 +111,8 @@ function averageSegmentSimilarity(a: readonly Point[], b: readonly Point[]) {
 /** Fréchet distance after moving the user's stroke so both start at the same point. */
 function shapeDistance(user: readonly Point[], target: readonly Point[]) {
 	const [dx, dy] = vector(user[0], target[0]);
-	return frechetDistance(user.map(([x, y]): Point => [x + dx, y + dy]), target);
+	return frechetDistance(
+		user.map(([x, y]): Point => [x + dx, y + dy]),
+		target,
+	);
 }

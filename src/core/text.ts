@@ -1,7 +1,4 @@
-export type TextUnit =
-	| {kind: 'char'; char: string; practisable: boolean}
-	| {kind: 'punctuation'; char: string}
-	| {kind: 'lineBreak'};
+export type TextUnit = {kind: 'char'; char: string; practisable: boolean} | {kind: 'punctuation'; char: string} | {kind: 'lineBreak'};
 
 const PUNCTUATION_OR_SPACE = /^[\p{P}\p{Zs}]$/u;
 

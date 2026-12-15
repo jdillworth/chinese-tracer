@@ -44,6 +44,7 @@ example
 
 # Built by tools/data/build.py
 assets/data/hanzi.sqlite
+assets/data/hanzi.version.json
 
 # Python
 __pycache__/
