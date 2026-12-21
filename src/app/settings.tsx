@@ -8,7 +8,7 @@ import {useColors} from '../theme';
 export default function Settings() {
 	const colors = useColors();
 	return (
-		<ScrollView style={{backgroundColor: colors.background}} contentContainerStyle={styles.page}>
+		<ScrollView contentInsetAdjustmentBehavior="automatic" style={{backgroundColor: colors.background}} contentContainerStyle={styles.page}>
 			<Stack.Screen options={{headerTitle: headerTitle('settings')}} />
 			<SettingsForm sections={['script', 'general', 'tracing', 'writing']} />
 		</ScrollView>
