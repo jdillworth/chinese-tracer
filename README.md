@@ -24,16 +24,16 @@ The data command generates `assets/data/hanzi.sqlite` (about 50 MB) and `assets/
 2. Put your Mac and device on the same Wi-Fi network, then run:
 
    ```bash
-   npx expo start --go
+   EXPO_NO_REDIRECT_PAGE=1 npx expo start --go
    ```
 
 3. Scan the terminal QR code with the iPad or iPhone **Camera** app. Tap the banner to open Trace in Expo Go. Keep the terminal running while you try the app; the first load can take longer because of the character database.
 
-After the first-time setup, just rerun `npx expo start --go`. The `--go` flag matters: plain `npm start` defaults to the development-build target because this project includes `expo-dev-client`.
+After the first-time setup, just rerun the command above. Plain `npm start` targets a development build because this project includes `expo-dev-client`. `--go` selects Expo Go, and `EXPO_NO_REDIRECT_PAGE=1` makes the QR code open Expo Go directly instead of handing off through Safari.
 
 **If Safari says `Must specify "expo-platform"`:** The iPad reached Metro, but Safari did not identify the platform. Add `?platform=ios` to the end of the full QR URL (`&platform=ios` if it already has a query), then open it in Expo Go. You can also look for the running project under **Projects** in Expo Go while signed in to the same Expo account. See the [Expo issue about this iPad error](https://github.com/expo/expo/issues/34107).
 
-**If it does not open:** Check that Expo Go has **Local Network** permission in iOS Settings. If the network still blocks the connection, stop Metro and run `npx expo start --go --tunnel`, then scan the new QR code. If Expo Go reports an SDK mismatch, use a matching client if one is available for your device, or use the development build below. See [Expo’s connection troubleshooting guide](https://docs.expo.dev/troubleshooting/development-server-connection/).
+**If it does not open:** Check that Expo Go has **Local Network** permission in iOS Settings. If the network still blocks the connection, stop Metro and run `EXPO_NO_REDIRECT_PAGE=1 npx expo start --go --tunnel`, then scan the new QR code. If Expo Go reports an SDK mismatch, use a matching client if one is available for your device, or use the development build below. See [Expo’s connection troubleshooting guide](https://docs.expo.dev/troubleshooting/development-server-connection/).
 
 Expo Go is for trying the app and Paper mode on a real screen. It uses Expo Go’s own icon and splash screen and does not apply the app’s native full-screen iPad setting. Use a development build to check those settings, or a standalone build for a true offline launch test.
 
