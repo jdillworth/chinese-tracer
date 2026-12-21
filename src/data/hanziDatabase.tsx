@@ -8,6 +8,10 @@ import {version} from '../../assets/data/hanzi.version.json';
 const DATABASE_NAME = `hanzi-${version}.sqlite`;
 const LAST_NAME_KEY = 'hanziDatabase';
 
+// SQLiteProvider keys its Suspense promise by assetSource identity, including pre-mount retries.
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Metro bundles assets through require().
+const DATABASE_ASSET = {assetId: require('../../assets/data/hanzi.sqlite')};
+
 async function removePreviousCopy(_db: SQLiteDatabase) {
 	const previous = Storage.getItemSync(LAST_NAME_KEY);
 	if (previous && previous !== DATABASE_NAME) {
@@ -21,8 +25,7 @@ export function HanziDatabaseProvider({children}: {children: ReactNode}) {
 	return (
 		<SQLiteProvider
 			databaseName={DATABASE_NAME}
-			// eslint-disable-next-line @typescript-eslint/no-require-imports -- Metro bundles assets through require().
-			assetSource={{assetId: require('../../assets/data/hanzi.sqlite')}}
+			assetSource={DATABASE_ASSET}
 			onInit={removePreviousCopy}
 			useSuspense
 		>
