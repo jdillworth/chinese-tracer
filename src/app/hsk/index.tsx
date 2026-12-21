@@ -48,7 +48,7 @@ export default function LevelPicker() {
 							<View style={styles.tiles}>
 								{stageLevels.map((level) => (
 									<Link key={level.level} href={{pathname: '/hsk/[level]', params: {level: level.level}}} asChild>
-										<Pressable style={[styles.tile, {backgroundColor: colors.surface}]} testID={`hsk-level-${level.level}`}>
+										<Pressable style={StyleSheet.flatten([styles.tile, {backgroundColor: colors.surface}])} testID={`hsk-level-${level.level}`}>
 											<Text style={[styles.levelNumber, {color: colors.text}]}>{hskLevelName(level)}</Text>
 											<ProgressRing progress={level.chars.filter((char) => practised.has(char)).length / level.chars.length} />
 											<Text style={{color: colors.muted}}>{level.chars.length} 字</Text>
