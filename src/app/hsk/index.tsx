@@ -35,7 +35,7 @@ export default function LevelPicker() {
 		}, [hskVersion, script]),
 	);
 	return (
-		<ScrollView style={{backgroundColor: colors.background}} contentContainerStyle={styles.page}>
+		<ScrollView contentInsetAdjustmentBehavior="automatic" style={{backgroundColor: colors.background}} contentContainerStyle={styles.page}>
 			<Stack.Screen options={{headerTitle: headerTitle('hsk')}} />
 			<Text style={[styles.version, {color: colors.muted}]}>HSK {hskVersion}</Text>
 			{script === 'traditional' && <TriLabel label="hskTradNote" size="small" />}
