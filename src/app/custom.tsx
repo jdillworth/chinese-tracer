@@ -30,7 +30,12 @@ export default function Custom() {
 		router.push({pathname: '/practice', params: {source: 'custom', text: normalised}});
 	};
 	return (
-		<ScrollView style={{backgroundColor: colors.background}} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+		<ScrollView
+			style={{backgroundColor: colors.background}}
+			contentContainerStyle={styles.page}
+			contentInsetAdjustmentBehavior="automatic"
+			keyboardShouldPersistTaps="handled"
+		>
 			<Stack.Screen options={{headerTitle: headerTitle('custom')}} />
 			<TextInput
 				value={text}
