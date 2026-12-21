@@ -12,8 +12,12 @@ export default function RootLayout() {
 			<ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
 				<Suspense fallback={<ActivityIndicator style={{flex: 1}} />}>
 					<HanziDatabaseProvider>
-						{/* Keep route content below the native header on iPadOS, not behind its glass layer. */}
-						<Stack screenOptions={{headerBackButtonDisplayMode: 'minimal', headerTransparent: false}} />
+						<Stack screenOptions={{headerBackButtonDisplayMode: 'minimal'}}>
+							{/* Fixed toolbars cannot use a root scroll view’s automatic header inset. */}
+							<Stack.Screen name="hsk/[level]" options={{headerTransparent: false}} />
+							<Stack.Screen name="notes" options={{headerTransparent: false}} />
+							<Stack.Screen name="practice" options={{headerTransparent: false}} />
+						</Stack>
 					</HanziDatabaseProvider>
 				</Suspense>
 			</ThemeProvider>
