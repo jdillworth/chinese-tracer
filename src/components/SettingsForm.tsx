@@ -130,7 +130,7 @@ export function SettingsForm({sections}: {sections: readonly SettingsSection[]})
 			)}
 			{sections.includes('general') && (
 				<Link href="/acknowledgements" asChild>
-					<Pressable style={[styles.row, {borderColor: colors.faint}]} testID="acknowledgements">
+					<Pressable style={StyleSheet.flatten([styles.row, {borderColor: colors.faint}])} testID="acknowledgements">
 						<TriLabel label="acknowledgements" size="small" compact align="left" />
 					</Pressable>
 				</Link>
