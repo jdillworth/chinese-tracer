@@ -2,6 +2,7 @@ import {router, Stack, useLocalSearchParams} from 'expo-router';
 import {useSQLiteContext} from 'expo-sqlite';
 import {useState} from 'react';
 import {Modal, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {parseText, practisableChars} from '../core/text';
 import {hasStrokes} from '../data/hanzi';
@@ -22,6 +23,7 @@ export default function Practice() {
 	const params = useLocalSearchParams<PracticeParams>();
 	const settings = useSettings();
 	const colors = useColors();
+	const insets = useSafeAreaInsets();
 	const [mode, setMode] = useState<Mode>('tracing');
 	const [paperMode, setPaperMode] = useState(false);
 	const [settingsOpen, setSettingsOpen] = useState(false);
@@ -32,7 +34,13 @@ export default function Practice() {
 		.filter((line) => line.length > 0);
 	const go = (change: Partial<PracticeParams> | undefined) => change && router.setParams(change);
 	return (
-		<View style={[styles.container, {backgroundColor: colors.background}]}>
+		<View
+			style={[
+				styles.container,
+				{backgroundColor: colors.background},
+				!paperMode && {paddingLeft: insets.left, paddingRight: insets.right, paddingBottom: insets.bottom},
+			]}
+		>
 			<Stack.Screen
 				options={{
 					headerShown: !paperMode,
