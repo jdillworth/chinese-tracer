@@ -20,7 +20,7 @@ export default function Home() {
 	const tileWidth = (width - 24 * (columns + 1)) / columns;
 	const artSize = Math.min(tileWidth * 0.6, 260);
 	return (
-		<ScrollView contentContainerStyle={styles.grid} style={{backgroundColor: colors.background}}>
+		<ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.grid} style={{backgroundColor: colors.background}}>
 			<Stack.Screen
 				options={{
 					headerTitle: headerTitle('appName'),
