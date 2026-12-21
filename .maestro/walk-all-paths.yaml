@@ -1,0 +1,13 @@
+# M1 acceptance: every part of the app opens Practice, in Simplified and then Traditional.
+# Run on an iPad simulator with a development build installed: maestro test .maestro/walk-all-paths.yaml
+appId: com.jdillworth.chinesetracer
+---
+- launchApp:
+    clearState: true
+- runFlow: paths.yaml
+- tapOn:
+    id: open-settings
+- tapOn:
+    id: setting-script-traditional
+- back
+- runFlow: paths.yaml
