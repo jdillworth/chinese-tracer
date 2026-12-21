@@ -2,54 +2,42 @@
 
 A tablet-first app for practising Chinese handwriting: trace characters through paper in Paper mode, or write them stroke by stroke with scoring. See [PLAN.md](PLAN.md) for the design.
 
-Built with Expo (SDK 58), React Native, Skia and expo-sqlite. Every native module it uses is included in Expo Go, so you can try it there without building anything. A development build is needed to see the real app name, icon and full-screen iPad settings, and for release.
+## Quick start: Expo Go on an iPad or iPhone
 
-## What you need
+Try the app on a real device without Xcode, a simulator, or a native build. This branch uses Expo SDK 58, so install a matching version of [Expo Go](https://expo.dev/go) on your iPad or iPhone.
 
-- Node.js and npm (this was built with Node 22)
-- Python 3 (built with 3.13), for the data pipeline
-- iOS: a Mac with Xcode and an iPad or iPhone simulator
-- Android: Android Studio with the Android SDK and an emulator
-- Or, to skip Xcode and Android Studio: the Expo Go app for SDK 58 on an iPad, iPhone or Android device
-
-## Set up
+**First time on your Mac:** From the project folder on the `build-from-plan` branch, run the following. You need Node.js and npm (developed with Node 22) and Python 3 (developed with 3.13).
 
 ```bash
 npm install
-
-# The data pipeline needs OpenCC and pytest. A virtual environment keeps them out of your system Python.
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r tools/data/requirements.txt
-
-# Build assets/data/hanzi.sqlite (about 50 MB, not committed) from the npm data packages and tools/data/sources/
+python -m pip install -r tools/data/requirements.txt
 npm run data
 ```
 
-Run `npm run data` again whenever `tools/data/` or the data packages change. The app needs `assets/data/hanzi.sqlite` and `assets/data/hanzi.version.json` to bundle.
+The data command generates `assets/data/hanzi.sqlite` (about 50 MB) and `assets/data/hanzi.version.json`. Neither is needed from Git, but both must exist before bundling. Re-run the data command if the data sources or packages change.
 
-## Run the app
+**Launch on your device:**
 
-### In Expo Go
+1. On your Mac, run `npx expo login` once. Sign in to Expo Go on your iPad or iPhone with the same Expo account.
+2. Put your Mac and device on the same Wi-Fi network, then run:
 
-Do the setup above first, including `npm run data`. Then:
+   ```bash
+   npx expo start --go
+   ```
 
-```bash
-npx expo start --go
-```
+3. Scan the terminal QR code with the iPad or iPhone **Camera** app. Tap the banner to open Trace in Expo Go. Keep the terminal running while you try the app; the first load can take longer because of the character database.
 
-Open Expo Go on your device and scan the QR code that appears (on iOS, scan it with the Camera app). The device and your computer need to be on the same Wi-Fi network. Press `i` or `a` in the terminal to open it on a simulator or emulator that has Expo Go installed.
+After the first-time setup, just rerun `npx expo start --go`. The `--go` flag matters: plain `npm start` defaults to the development-build target because this project includes `expo-dev-client`.
 
-The `--go` flag matters. The project includes `expo-dev-client`, so plain `npm start` serves to a development build instead of Expo Go.
+**If it does not open:** Check that Expo Go has **Local Network** permission in iOS Settings. If the network still blocks the connection, stop Metro and run `npx expo start --go --tunnel`, then scan the new QR code. If Expo Go reports an SDK mismatch, use a matching client if one is available for your device, or use the development build below. See [Expo’s connection troubleshooting guide](https://docs.expo.dev/troubleshooting/development-server-connection/).
 
-Things that differ in Expo Go:
+Expo Go is for trying the app and Paper mode on a real screen. It uses Expo Go’s own icon and splash screen and does not apply the app’s native full-screen iPad setting. Use a development build to check those settings, or a standalone build for a true offline launch test.
 
-- Expo Go shows its own name, icon and splash screen, not the app's.
-- The iPad settings from `app.json` (`requireFullScreen`) don't apply, so the app can open in Split View.
-- On first launch the app copies the 50 MB character database from your computer over Wi-Fi, so the first screen takes a little longer to appear.
-- Expo Go runs one SDK version at a time. If the store version has moved past SDK 58, use a development build instead.
+## Development builds and simulators
 
-### As a development build
+For an iOS development build, use a Mac with Xcode. For Android, use Android Studio and the Android SDK. Run the first-time data setup above before building.
 
 ```bash
 npm run ios        # builds the native iOS app, installs it on a simulator and starts Metro
