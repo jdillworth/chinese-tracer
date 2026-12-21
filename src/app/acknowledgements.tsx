@@ -9,7 +9,7 @@ import {useColors} from '../theme';
 export default function Acknowledgements() {
 	const colors = useColors();
 	return (
-		<ScrollView style={{backgroundColor: colors.background}} contentContainerStyle={styles.page}>
+		<ScrollView contentInsetAdjustmentBehavior="automatic" style={{backgroundColor: colors.background}} contentContainerStyle={styles.page}>
 			<Stack.Screen options={{headerTitle: headerTitle('acknowledgements')}} />
 			{ACKNOWLEDGEMENTS.map((item) => (
 				<View key={item.name} style={styles.item}>
