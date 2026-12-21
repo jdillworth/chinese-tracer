@@ -12,7 +12,8 @@ export default function RootLayout() {
 			<ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
 				<Suspense fallback={<ActivityIndicator style={{flex: 1}} />}>
 					<HanziDatabaseProvider>
-						<Stack screenOptions={{headerBackButtonDisplayMode: 'minimal'}} />
+						{/* Keep route content below the native header on iPadOS, not behind its glass layer. */}
+						<Stack screenOptions={{headerBackButtonDisplayMode: 'minimal', headerTransparent: false}} />
 					</HanziDatabaseProvider>
 				</Suspense>
 			</ThemeProvider>
