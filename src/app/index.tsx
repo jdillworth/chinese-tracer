@@ -57,7 +57,7 @@ function Tile({href, label, width, testID, children}: TileProps) {
 	const colors = useColors();
 	return (
 		<Link href={href} asChild>
-			<Pressable style={[styles.tile, {width, backgroundColor: colors.surface}]} testID={testID}>
+			<Pressable style={StyleSheet.flatten([styles.tile, {width, backgroundColor: colors.surface}])} testID={testID}>
 				<View style={styles.art}>{children}</View>
 				<TriLabel label={label} size="large" />
 			</Pressable>
