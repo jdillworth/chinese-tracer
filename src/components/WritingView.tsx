@@ -1,4 +1,4 @@
-import {Canvas, Circle, Fill, Group, Path, Shadow, Skia, type SkPoint} from '@shopify/react-native-skia';
+import {Canvas, Circle, Fill, Group, Path, Skia, type SkPoint} from '@shopify/react-native-skia';
 import {useSQLiteContext} from 'expo-sqlite';
 import {useEffect, useReducer, useRef, useState} from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
@@ -9,7 +9,7 @@ import {scheduleOnRN} from 'react-native-worklets';
 import {toCharacterBox, type Point} from '../core/geometry';
 import {DEFAULT_MATCHER_CONFIG, matchStroke, type Difficulty, type MismatchReason} from '../core/matching/strokeMatcher';
 import {INITIAL_SCORE, scoreReducer} from '../core/scoring';
-import {BRUSH_WIDTH, glyphStrokes, type GlyphStroke} from '../data/glyphs';
+import {PEN_WIDTH, glyphStrokes, type GlyphStroke} from '../data/glyphs';
 import {getCharacter, getStrokes} from '../data/hanzi';
 import {recordCompletion, saveSession} from '../data/user';
 import type {LabelKey} from '../labels';
@@ -98,7 +98,6 @@ export function WritingView({chars, onNextItem, onPreviousItem}: WritingViewProp
 	const live = useDerivedValue(() => Skia.Path.Polygon(screenPoints.get(), false));
 	const liveColor = useSharedValue(colors.ink);
 	const liveOpacity = useSharedValue(1);
-	const liveWidth = useSharedValue(INK_WIDTH);
 	const points = useSharedValue<Point[]>([]);
 	const stylusSeen = useSharedValue(false);
 	const ignoring = useSharedValue(false);
@@ -172,8 +171,6 @@ export function WritingView({chars, onNextItem, onPreviousItem}: WritingViewProp
 			screenPoints.set([{x: event.x, y: event.y}]);
 			liveColor.set(ink);
 			liveOpacity.set(1);
-			const pressure = event.pointerType === STYLUS ? event.stylusData?.pressure : undefined;
-			liveWidth.set(pressure ? INK_WIDTH * (0.5 + pressure) : INK_WIDTH);
 			points.set([toCharacterBox([event.x, event.y], [0, 0], size)]);
 		},
 		onUpdate: (event) => {
@@ -257,9 +254,7 @@ export function WritingView({chars, onNextItem, onPreviousItem}: WritingViewProp
 									<Group transform={[{scale: size / BOX}]}>
 										{showRecess &&
 											strokes.map((stroke, i) => (
-												<Path key={i} path={stroke.outline} color={colors.recess}>
-													<Shadow dx={6} dy={6} blur={8} color="rgba(0,0,0,0.35)" inner />
-												</Path>
+												<Path key={i} path={stroke.centerline} color={colors.recess} style="stroke" strokeWidth={PEN_WIDTH} strokeCap="round" strokeJoin="round" />
 											))}
 										{difficulty === 1 && strokeIndex < strokes.length && (
 											<NextStrokeHint stroke={strokes[strokeIndex]} color={colors.accent} />
@@ -273,7 +268,7 @@ export function WritingView({chars, onNextItem, onPreviousItem}: WritingViewProp
 								<Path
 									path={live}
 									style="stroke"
-									strokeWidth={liveWidth}
+									strokeWidth={INK_WIDTH}
 									strokeCap="round"
 									strokeJoin="round"
 									color={liveColor}
@@ -315,18 +310,16 @@ function InkStroke({stroke, color}: {stroke: GlyphStroke; color: string}) {
 		end.set(withTiming(1, {duration: 160, easing: Easing.out(Easing.cubic)}));
 	}, [end]);
 	return (
-		<Group clip={stroke.outline}>
-			<Path
-				path={stroke.brush}
-				style="stroke"
-				strokeWidth={BRUSH_WIDTH}
-				strokeCap="round"
-				strokeJoin="round"
-				color={color}
-				start={0}
-				end={end}
-			/>
-		</Group>
+		<Path
+			path={stroke.centerline}
+			style="stroke"
+			strokeWidth={PEN_WIDTH}
+			strokeCap="round"
+			strokeJoin="round"
+			color={color}
+			start={0}
+			end={end}
+		/>
 	);
 }
 
@@ -339,7 +332,7 @@ function NextStrokeHint({stroke, color}: {stroke: GlyphStroke; color: string}) {
 	const [x, y] = stroke.median[0];
 	return (
 		<Group>
-			<Path path={stroke.outline} color={color} opacity={opacity} />
+			<Path path={stroke.centerline} color={color} opacity={opacity} style="stroke" strokeWidth={PEN_WIDTH} strokeCap="round" strokeJoin="round" />
 			<Circle cx={x} cy={y} r={28} color={color} />
 		</Group>
 	);
