@@ -1,34 +1,29 @@
 import {Skia, type SkPath} from '@shopify/react-native-skia';
 
-import {extendStart, type Point} from '../core/geometry';
+import type {Point} from '../core/geometry';
 import type {StrokeData} from './hanzi';
 
-/** Brush width (in the 1024 box) wide enough to cover any stroke when clipped to its outline. */
-export const BRUSH_WIDTH = 200;
-const BRUSH_START_EXTENSION = 85;
+/** Uniform ink width in the 1024-point character box. */
+export const PEN_WIDTH = 38;
 
-export type GlyphStroke = {outline: SkPath; brush: SkPath; median: Point[]};
+export type GlyphStroke = {centerline: SkPath; median: Point[]};
 
 const cache = new WeakMap<StrokeData[], GlyphStroke[]>();
 
 function polyline(points: readonly Point[]) {
-	return Skia.Path.Polygon(
-		points.map(([x, y]) => ({x, y})),
-		false,
-	);
+	const vertices = points.map(([x, y]) => ({x, y}));
+	if (vertices.length === 1) {
+		// Give single-point dots a nonzero path length so Skia can trim and display them.
+		vertices.push({x: vertices[0].x + 0.01, y: vertices[0].y});
+	}
+	return Skia.Path.Polygon(vertices, false);
 }
 
 /** Skia paths for a character's strokes, built once per character. */
 export function glyphStrokes(strokes: StrokeData[]) {
 	let glyph = cache.get(strokes);
 	if (!glyph) {
-		glyph = strokes.map((stroke) => {
-			const outline = Skia.Path.MakeFromSVGString(stroke.outline);
-			if (!outline) {
-				throw new Error(`Couldn't parse stroke outline: ${stroke.outline.slice(0, 40)}…`);
-			}
-			return {outline, brush: polyline(extendStart(stroke.median, BRUSH_START_EXTENSION)), median: stroke.median};
-		});
+		glyph = strokes.map(({median}) => ({centerline: polyline(median), median}));
 		cache.set(strokes, glyph);
 	}
 	return glyph;
