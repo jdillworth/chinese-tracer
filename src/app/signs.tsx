@@ -18,7 +18,7 @@ export default function Signs() {
 	const columns = width >= 900 ? 4 : width >= 600 ? 3 : 2;
 	const cardWidth = (width - 16 * (columns + 1)) / columns;
 	return (
-		<ScrollView style={{backgroundColor: colors.background}} contentContainerStyle={styles.grid}>
+		<ScrollView contentInsetAdjustmentBehavior="automatic" style={{backgroundColor: colors.background}} contentContainerStyle={styles.grid}>
 			<Stack.Screen options={{headerTitle: headerTitle('signs')}} />
 			{getContentItems(db, 'sign').map((item) => (
 				<Pressable
