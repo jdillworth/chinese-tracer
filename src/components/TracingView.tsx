@@ -6,7 +6,7 @@ import {useFrameCallback, useReducedMotion, useSharedValue} from 'react-native-r
 
 import {sequenceTimings, type Playback} from '../core/strokeAnimation';
 import {cellGap, clampCellSize, isSmallForPaper, layoutPages, MIN_CELL_SIZE, type Page} from '../core/tracingLayout';
-import {glyphStrokes} from '../data/glyphs';
+import {glyphStrokes, PEN_WIDTH} from '../data/glyphs';
 import {getStrokes} from '../data/hanzi';
 import {LABELS} from '../labels';
 import {updateSettings, useSettings} from '../settings';
@@ -20,7 +20,7 @@ const PAGE_PADDING = 16;
 
 type TracingViewProps = {lines: string[][]; paperMode: boolean};
 
-type Look = {background: string; strokes: string; grid: string | null; numbers: string | null; solid: boolean; thinning: number};
+type Look = {background: string; strokes: string; grid: string | null; numbers: string | null; solid: boolean; strokeWidth: number};
 
 /** Characters drawn from stroke data at a user-chosen size, paging when they don't fit. */
 export function TracingView({lines, paperMode}: TracingViewProps) {
@@ -48,7 +48,7 @@ export function TracingView({lines, paperMode}: TracingViewProps) {
 				grid: settings.guideGrid && !paperSmall ? (settings.invert ? '#D0D0D0' : PAPER.grid) : null,
 				numbers: settings.strokeNumbers && playback === 'static' && !paperSmall ? '#E0483E' : null,
 				solid: paperSmall,
-				thinning: paperSmall ? settings.strokeWeight * 0.5 : 0,
+				strokeWidth: paperSmall ? Math.max(20, PEN_WIDTH - settings.strokeWeight * 5) : PEN_WIDTH,
 			}
 		: {
 				background: colors.paper,
@@ -56,7 +56,7 @@ export function TracingView({lines, paperMode}: TracingViewProps) {
 				grid: settings.guideGrid ? colors.faint : null,
 				numbers: settings.strokeNumbers && playback === 'static' ? colors.accent : null,
 				solid: false,
-				thinning: 0,
+				strokeWidth: PEN_WIDTH,
 			};
 	const setCellSize = (size: number) => updateSettings({cellSize: clampCellSize(size, maxCellSize)});
 	const sliderRange = Math.max(maxCellSize - MIN_CELL_SIZE, 1);
@@ -149,7 +149,7 @@ function TracingPage({rows, lines, area, cellSize, gap, playback, look}: Tracing
 					time={animated ? time : undefined}
 					timing={timings[i]}
 					solid={look.solid}
-					thinning={look.thinning}
+					strokeWidth={look.strokeWidth}
 					numberColor={look.numbers ?? undefined}
 				/>
 			))}
